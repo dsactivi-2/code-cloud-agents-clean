@@ -21,12 +21,18 @@ export interface AuthenticatedRequest extends Request {
  * Usage:
  *   router.post("/admin-only", requireAdmin, handler);
  */
-export function requireAdmin(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
+export function requireAdmin(
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction,
+): void {
   const userId = req.headers["x-user-id"] as string;
   const userRole = req.headers["x-user-role"] as string;
 
   // Log authentication attempt
-  console.log(`[AUTH] Admin access attempt - User: ${userId || "anonymous"}, Role: ${userRole || "none"}`);
+  console.log(
+    `[AUTH] Admin access attempt - User: ${userId || "anonymous"}, Role: ${userRole || "none"}`,
+  );
 
   // Check if user is authenticated
   if (!userId) {
@@ -62,7 +68,11 @@ export function requireAdmin(req: AuthenticatedRequest, res: Response, next: Nex
  * User authentication (any authenticated user)
  * Returns 401 if not authenticated
  */
-export function requireAuth(req: AuthenticatedRequest, res: Response, next: NextFunction): void {
+export function requireAuth(
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction,
+): void {
   const userId = req.headers["x-user-id"] as string;
   const userRole = req.headers["x-user-role"] as string;
 
@@ -86,7 +96,11 @@ export function requireAuth(req: AuthenticatedRequest, res: Response, next: Next
  * Optional authentication
  * Adds user info if available, but doesn't block
  */
-export function optionalAuth(req: AuthenticatedRequest, _res: Response, next: NextFunction): void {
+export function optionalAuth(
+  req: AuthenticatedRequest,
+  _res: Response,
+  next: NextFunction,
+): void {
   const userId = req.headers["x-user-id"] as string;
   const userRole = req.headers["x-user-role"] as string;
 
@@ -103,9 +117,14 @@ export function optionalAuth(req: AuthenticatedRequest, _res: Response, next: Ne
  * Cron job authentication
  * Validates cron API key
  */
-export function requireCronAuth(req: Request, res: Response, next: NextFunction): void {
+export function requireCronAuth(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): void {
   const apiKey = req.headers["x-api-key"] as string;
-  const expectedKey = process.env.CRON_API_KEY || "dev-cron-key-change-in-production";
+  const expectedKey =
+    process.env.CRON_API_KEY || "dev-cron-key-change-in-production";
 
   if (!apiKey) {
     res.status(401).json({
@@ -141,7 +160,7 @@ export function createRateLimiter(maxRequests: number, windowMs: number) {
     const userRequests = requests.get(identifier) || [];
 
     // Remove old requests outside window
-    const validRequests = userRequests.filter(time => now - time < windowMs);
+    const validRequests = userRequests.filter((time) => now - time < windowMs);
 
     if (validRequests.length >= maxRequests) {
       res.status(429).json({
@@ -165,12 +184,20 @@ export function createRateLimiter(maxRequests: number, windowMs: number) {
  */
 export function createDatabaseAuth(db: Database) {
   return {
-    requireAdmin: (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    requireAdmin: (
+      req: AuthenticatedRequest,
+      res: Response,
+      next: NextFunction,
+    ) => {
       // TODO: Verify JWT token and check user role in database
       // For now, fallback to header-based auth
       requireAdmin(req, res, next);
     },
-    requireAuth: (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    requireAuth: (
+      req: AuthenticatedRequest,
+      res: Response,
+      next: NextFunction,
+    ) => {
       // TODO: Verify JWT token
       requireAuth(req, res, next);
     },

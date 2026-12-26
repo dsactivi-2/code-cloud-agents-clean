@@ -95,7 +95,10 @@ export function createSettingsRouter(db: Database): Router {
 
       // Create default settings if not exists
       if (!userSettings) {
-        userSettings = settingsDB.createUserSettings(userId, DEFAULT_USER_SETTINGS);
+        userSettings = settingsDB.createUserSettings(
+          userId,
+          DEFAULT_USER_SETTINGS,
+        );
       }
 
       res.json({
@@ -134,7 +137,9 @@ export function createSettingsRouter(db: Database): Router {
 
       // Merge with existing or default settings
       let existingSettings = settingsDB.getUserSettings(userId);
-      let currentSettings = existingSettings ? JSON.parse(existingSettings.settings) : DEFAULT_USER_SETTINGS;
+      let currentSettings = existingSettings
+        ? JSON.parse(existingSettings.settings)
+        : DEFAULT_USER_SETTINGS;
 
       // Deep merge
       const newSettings = {
@@ -184,7 +189,9 @@ export function createSettingsRouter(db: Database): Router {
 
       res.json({
         success,
-        message: success ? "Settings deleted successfully" : "Settings not found",
+        message: success
+          ? "Settings deleted successfully"
+          : "Settings not found",
       });
     } catch (error) {
       console.error("Failed to delete user settings:", error);
@@ -206,11 +213,15 @@ export function createSettingsRouter(db: Database): Router {
       let userSettings = settingsDB.getUserSettings(userId);
 
       if (!userSettings) {
-        userSettings = settingsDB.createUserSettings(userId, DEFAULT_USER_SETTINGS);
+        userSettings = settingsDB.createUserSettings(
+          userId,
+          DEFAULT_USER_SETTINGS,
+        );
       }
 
       const settings = JSON.parse(userSettings.settings);
-      const preferences = settings.preferences || DEFAULT_USER_SETTINGS.preferences;
+      const preferences =
+        settings.preferences || DEFAULT_USER_SETTINGS.preferences;
 
       res.json({
         success: true,
@@ -244,7 +255,9 @@ export function createSettingsRouter(db: Database): Router {
 
       // Get current settings
       let userSettings = settingsDB.getUserSettings(userId);
-      let currentSettings = userSettings ? JSON.parse(userSettings.settings) : DEFAULT_USER_SETTINGS;
+      let currentSettings = userSettings
+        ? JSON.parse(userSettings.settings)
+        : DEFAULT_USER_SETTINGS;
 
       // Update preferences
       const newSettings = {
@@ -321,7 +334,8 @@ export function createSettingsRouter(db: Database): Router {
 
       if (!setting) {
         // Return default if exists
-        const defaultValue = DEFAULT_SYSTEM_SETTINGS[key as keyof typeof DEFAULT_SYSTEM_SETTINGS];
+        const defaultValue =
+          DEFAULT_SYSTEM_SETTINGS[key as keyof typeof DEFAULT_SYSTEM_SETTINGS];
         if (defaultValue !== undefined) {
           return res.json({
             success: true,

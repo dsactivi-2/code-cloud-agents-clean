@@ -3,12 +3,7 @@
  */
 
 import { ChatStorage } from "./storage.ts";
-import type {
-  ChatRequest,
-  ChatResponse,
-  ChatMessage,
-  Chat,
-} from "./types.ts";
+import type { ChatRequest, ChatResponse, ChatMessage, Chat } from "./types.ts";
 import { costTracker } from "../billing/costTracker.ts";
 import { selectModel } from "../billing/modelSelector.ts";
 import Anthropic from "@anthropic-ai/sdk";
@@ -36,11 +31,7 @@ export class ChatManager {
     } else {
       // Create new chat with auto-generated title
       const title = this.generateTitle(request.message);
-      chat = this.storage.createChat(
-        request.userId,
-        title,
-        request.agentName
-      );
+      chat = this.storage.createChat(request.userId, title, request.agentName);
     }
 
     // Store user message
@@ -52,14 +43,15 @@ export class ChatManager {
 
     // Get chat history for context (if requested)
     const history: ChatMessage[] = request.includeHistory
-      ? this.storage.getRecentMessages(
-          chat.id,
-          request.maxHistory || 10
-        )
+      ? this.storage.getRecentMessages(chat.id, request.maxHistory || 10)
       : [];
 
     // Build prompt with history
-    const prompt = this.buildPrompt(request.message, history, request.agentName);
+    const prompt = this.buildPrompt(
+      request.message,
+      history,
+      request.agentName,
+    );
 
     // Select optimal model
     const modelRecommendation = selectModel(request.message, {
@@ -74,7 +66,7 @@ export class ChatManager {
       providerToUse,
       modelToUse,
       prompt,
-      request.agentName
+      request.agentName,
     );
 
     // Store assistant response
@@ -168,9 +160,7 @@ export class ChatManager {
   private generateTitle(message: string): string {
     // Take first 50 chars or first sentence
     const shortened = message.substring(0, 50);
-    return shortened.length < message.length
-      ? shortened + "..."
-      : shortened;
+    return shortened.length < message.length ? shortened + "..." : shortened;
   }
 
   /**
@@ -179,7 +169,7 @@ export class ChatManager {
   private buildPrompt(
     message: string,
     history: ChatMessage[],
-    agentName: string
+    agentName: string,
   ): string {
     let prompt = "";
 
@@ -213,7 +203,7 @@ export class ChatManager {
     provider: string,
     model: string,
     prompt: string,
-    agentName: string
+    agentName: string,
   ): Promise<{
     content: string;
     tokens?: { input: number; output: number; total: number };
@@ -235,7 +225,7 @@ export class ChatManager {
     } catch (error: any) {
       console.error(`[Chat] Error calling ${provider}:`, error);
       throw new Error(
-        `Failed to call ${provider}: ${error.message || "Unknown error"}`
+        `Failed to call ${provider}: ${error.message || "Unknown error"}`,
       );
     }
   }
@@ -246,7 +236,7 @@ export class ChatManager {
   private async callAnthropic(
     model: string,
     prompt: string,
-    agentName: string
+    agentName: string,
   ): Promise<{
     content: string;
     tokens: { input: number; output: number; total: number };
@@ -302,7 +292,7 @@ export class ChatManager {
   private async callOpenAI(
     model: string,
     prompt: string,
-    agentName: string
+    agentName: string,
   ): Promise<{
     content: string;
     tokens: { input: number; output: number; total: number };
@@ -359,7 +349,7 @@ export class ChatManager {
   private async callGemini(
     model: string,
     prompt: string,
-    agentName: string
+    agentName: string,
   ): Promise<{
     content: string;
     tokens: { input: number; output: number; total: number };

@@ -56,8 +56,16 @@ async function main() {
   const app = express();
 
   // Webhook routes need raw body for signature verification
-  app.use("/api/webhooks/github", express.text({ type: "application/json" }), createGitHubWebhookRouter(db, queue));
-  app.use("/api/webhooks/linear", express.text({ type: "application/json" }), createLinearWebhookRouter(db, queue));
+  app.use(
+    "/api/webhooks/github",
+    express.text({ type: "application/json" }),
+    createGitHubWebhookRouter(db, queue),
+  );
+  app.use(
+    "/api/webhooks/linear",
+    express.text({ type: "application/json" }),
+    createLinearWebhookRouter(db, queue),
+  );
 
   // All other routes use JSON parsing
   app.use(express.json());
@@ -164,34 +172,71 @@ async function main() {
     console.log("   GET  /api/webhooks/linear/test - Test Linear webhook");
     console.log("");
     console.log("⚙️  Settings Management:");
-    console.log("   GET    /api/settings/user/:userId           - Get user settings");
-    console.log("   PUT    /api/settings/user/:userId           - Update user settings");
-    console.log("   DELETE /api/settings/user/:userId           - Delete user settings");
-    console.log("   GET    /api/settings/preferences/:userId    - Get user preferences");
-    console.log("   PATCH  /api/settings/preferences/:userId    - Update preferences");
-    console.log("   GET    /api/settings/system                 - Get system settings (Admin)");
-    console.log("   GET    /api/settings/system/:key            - Get system setting");
-    console.log("   PUT    /api/settings/system                 - Update system settings (Admin)");
-    console.log("   GET    /api/settings/history/user/:userId   - Get user history");
-    console.log("   GET    /api/settings/history/system/:key    - Get system history");
+    console.log(
+      "   GET    /api/settings/user/:userId           - Get user settings",
+    );
+    console.log(
+      "   PUT    /api/settings/user/:userId           - Update user settings",
+    );
+    console.log(
+      "   DELETE /api/settings/user/:userId           - Delete user settings",
+    );
+    console.log(
+      "   GET    /api/settings/preferences/:userId    - Get user preferences",
+    );
+    console.log(
+      "   PATCH  /api/settings/preferences/:userId    - Update preferences",
+    );
+    console.log(
+      "   GET    /api/settings/system                 - Get system settings (Admin)",
+    );
+    console.log(
+      "   GET    /api/settings/system/:key            - Get system setting",
+    );
+    console.log(
+      "   PUT    /api/settings/system                 - Update system settings (Admin)",
+    );
+    console.log(
+      "   GET    /api/settings/history/user/:userId   - Get user history",
+    );
+    console.log(
+      "   GET    /api/settings/history/system/:key    - Get system history",
+    );
     console.log("");
     console.log("🧠 Memory System:");
     console.log("   GET    /api/memory/chats/:userId             - List chats");
-    console.log("   POST   /api/memory/chats                     - Create chat");
-    console.log("   GET    /api/memory/chats/:chatId/details     - Get chat details");
-    console.log("   POST   /api/memory/chats/:chatId/messages    - Add message");
-    console.log("   GET    /api/memory/chats/:chatId/recent      - Get recent messages");
-    console.log("   POST   /api/memory/search                    - Full-text search");
-    console.log("   POST   /api/memory/semantic/search           - Semantic search (embeddings)");
-    console.log("   GET    /api/memory/trending/:userId          - Trending topics");
+    console.log(
+      "   POST   /api/memory/chats                     - Create chat",
+    );
+    console.log(
+      "   GET    /api/memory/chats/:chatId/details     - Get chat details",
+    );
+    console.log(
+      "   POST   /api/memory/chats/:chatId/messages    - Add message",
+    );
+    console.log(
+      "   GET    /api/memory/chats/:chatId/recent      - Get recent messages",
+    );
+    console.log(
+      "   POST   /api/memory/search                    - Full-text search",
+    );
+    console.log(
+      "   POST   /api/memory/semantic/search           - Semantic search (embeddings)",
+    );
+    console.log(
+      "   GET    /api/memory/trending/:userId          - Trending topics",
+    );
     console.log("");
     console.log("🔌 WebSocket Real-time:");
     console.log("   WS   ws://localhost:" + PORT + "/ws?token=YOUR_TOKEN");
-    console.log("   Messages: agent_status, chat_message, notification, user_presence");
+    console.log(
+      "   Messages: agent_status, chat_message, notification, user_presence",
+    );
   });
 
   // Export wsManager for use in other modules
-  (global as typeof global & { wsManager?: WebSocketManager }).wsManager = wsManager;
+  (global as typeof global & { wsManager?: WebSocketManager }).wsManager =
+    wsManager;
 }
 
 main().catch((error) => {
