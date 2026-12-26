@@ -21,7 +21,7 @@ export interface SelectionOptions {
  */
 export function selectModel(
   message: string,
-  options: SelectionOptions = {}
+  options: SelectionOptions = {},
 ): ModelRecommendation {
   const { preferLocal = false, maxCostUSD, requireReasoning = false } = options;
 

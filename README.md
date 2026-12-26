@@ -22,6 +22,7 @@ Ein intelligentes Supervisor-System, das AI-Agenten überwacht, Risiken bewertet
 ## ✨ Features
 
 ### Core Features
+
 - **🎯 STOP-Score System**: Automatische Risikobewertung (0-100) basierend auf verschiedenen Faktoren
 - **🛡️ Enforcement Gate**: HARD STOP bei kritischen Entscheidungen (Score ≥ 70)
 - **👨‍💼 Engineering Lead Supervisor**: Meta-Supervisor für Planung, Delegation und Verifikation
@@ -31,6 +32,7 @@ Ein intelligentes Supervisor-System, das AI-Agenten überwacht, Risiken bewertet
 - **📈 Dashboard**: React-basierte UI für Monitoring und Management
 
 ### Integrations
+
 - **Demo Invite System**: User-Onboarding mit Invite-Codes und Usage-Limits
 - **SQLite Database**: Leichtgewichtige, lokale Datenpersistenz
 - **Queue System**: Redis (production) oder In-Memory (development)
@@ -131,6 +133,7 @@ Server läuft auf: **http://localhost:3000**
 ### Tech Stack
 
 **Backend:**
+
 - Node.js v20+
 - TypeScript
 - Express.js
@@ -138,6 +141,7 @@ Server läuft auf: **http://localhost:3000**
 - Redis (optional)
 
 **Frontend:**
+
 - React 18
 - TypeScript
 - Vite
@@ -344,6 +348,7 @@ Siehe auch: **[Security Guide](docs/SECURITY.md)** (coming soon)
 ## 📦 Dependencies
 
 ### Production
+
 - `express`: Web Framework
 - `better-sqlite3`: SQLite Database
 - `zod`: Schema Validation
@@ -351,6 +356,7 @@ Siehe auch: **[Security Guide](docs/SECURITY.md)** (coming soon)
 - `@radix-ui/*`: UI Components
 
 ### Development
+
 - `typescript`: Type Safety
 - `vite`: Build Tool
 - `tsx`: TypeScript Runtime

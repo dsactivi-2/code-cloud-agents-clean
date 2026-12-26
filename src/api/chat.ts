@@ -46,19 +46,25 @@ export function createChatRouter(chatManager: ChatManager): Router {
    * Get chat history
    * Requires authentication
    */
-  router.get("/:chatId/messages", requireAuth, (req: Request, res: Response) => {
-    try {
-      const { chatId } = req.params;
-      const limit = parseInt(req.query.limit as string) || 50;
-      const offset = parseInt(req.query.offset as string) || 0;
+  router.get(
+    "/:chatId/messages",
+    requireAuth,
+    (req: Request, res: Response) => {
+      try {
+        const { chatId } = req.params;
+        const limit = parseInt(req.query.limit as string) || 50;
+        const offset = parseInt(req.query.offset as string) || 0;
 
-      const history = chatManager.getChatHistory(chatId, limit, offset);
-      res.json(history);
-    } catch (error: any) {
-      console.error("Get chat history error:", error);
-      res.status(500).json({ error: error.message || "Internal server error" });
-    }
-  });
+        const history = chatManager.getChatHistory(chatId, limit, offset);
+        res.json(history);
+      } catch (error: any) {
+        console.error("Get chat history error:", error);
+        res
+          .status(500)
+          .json({ error: error.message || "Internal server error" });
+      }
+    },
+  );
 
   /**
    * GET /api/chat/list/:userId
@@ -127,31 +133,40 @@ export function createChatRouter(chatManager: ChatManager): Router {
       {
         name: "emir",
         displayName: "Emir (Supervisor)",
-        description: "Lead supervisor, coordinates all agents and makes final decisions",
+        description:
+          "Lead supervisor, coordinates all agents and makes final decisions",
         capabilities: ["planning", "review", "coordination", "decision-making"],
       },
       {
         name: "planner",
         displayName: "Planner",
-        description: "Creates detailed project plans with requirements and architecture",
+        description:
+          "Creates detailed project plans with requirements and architecture",
         capabilities: ["planning", "architecture", "requirements"],
       },
       {
         name: "berater",
         displayName: "Berater (Consultant)",
-        description: "Project intake specialist, asks precise questions about requirements",
-        capabilities: ["consultation", "requirements-gathering", "risk-analysis"],
+        description:
+          "Project intake specialist, asks precise questions about requirements",
+        capabilities: [
+          "consultation",
+          "requirements-gathering",
+          "risk-analysis",
+        ],
       },
       {
         name: "designer",
         displayName: "Designer",
-        description: "UI/UX designer, creates design concepts and ensures accessibility",
+        description:
+          "UI/UX designer, creates design concepts and ensures accessibility",
         capabilities: ["ui-design", "ux-design", "accessibility"],
       },
       {
         name: "coder",
         displayName: "Coder",
-        description: "Implements features according to plan and design specifications",
+        description:
+          "Implements features according to plan and design specifications",
         capabilities: ["coding", "implementation", "debugging"],
       },
       {
@@ -164,12 +179,17 @@ export function createChatRouter(chatManager: ChatManager): Router {
         name: "security",
         displayName: "Security",
         description: "Security review specialist, checks for vulnerabilities",
-        capabilities: ["security-review", "vulnerability-scanning", "secure-coding"],
+        capabilities: [
+          "security-review",
+          "vulnerability-scanning",
+          "secure-coding",
+        ],
       },
       {
         name: "docs",
         displayName: "Docs",
-        description: "Technical writer, creates README, guides, and API documentation",
+        description:
+          "Technical writer, creates README, guides, and API documentation",
         capabilities: ["documentation", "technical-writing", "api-docs"],
       },
     ];

@@ -48,15 +48,11 @@ export function generateRefreshToken(payload: TokenPayload): string {
   // Add random jti (JWT ID) for token rotation
   const jti = randomBytes(16).toString("hex");
 
-  return jwt.sign(
-    { ...payload, jti },
-    secret,
-    {
-      expiresIn: REFRESH_TOKEN_EXPIRY,
-      issuer: "code-cloud-agents",
-      audience: "cloud-agents-api",
-    }
-  );
+  return jwt.sign({ ...payload, jti }, secret, {
+    expiresIn: REFRESH_TOKEN_EXPIRY,
+    issuer: "code-cloud-agents",
+    audience: "cloud-agents-api",
+  });
 }
 
 /**
@@ -139,9 +135,7 @@ export function revokeAllUserTokens(userId: string): void {
   // 1. Store tokens in Redis with user ID
   // 2. Delete all tokens for the user
   // For now, we just mark this as a TODO
-  console.warn(
-    `TODO: Implement revokeAllUserTokens for userId: ${userId}`
-  );
+  console.warn(`TODO: Implement revokeAllUserTokens for userId: ${userId}`);
 }
 
 /**

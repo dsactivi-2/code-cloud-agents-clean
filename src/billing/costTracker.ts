@@ -79,7 +79,7 @@ class CostTracker {
         log.provider,
         log.model,
         log.inputTokens,
-        log.outputTokens
+        log.outputTokens,
       );
 
       totalUSD += cost.usd;
@@ -106,7 +106,7 @@ class CostTracker {
     provider: ModelProvider,
     model: string,
     inputTokens: number,
-    outputTokens: number
+    outputTokens: number,
   ): { usd: number; eur: number } {
     let inputCostUSD = 0;
     let outputCostUSD = 0;
